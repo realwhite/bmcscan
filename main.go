@@ -5,6 +5,7 @@ import (
 	"flag"
 	"log/slog"
 	"os"
+	"time"
 
 	"github.com/malfunkt/iprange"
 	"github.com/schollz/progressbar/v3"
@@ -39,11 +40,10 @@ func main() {
 		result[i] = &Server{IP: ip, Credentials: Credentials{Username: username, Password: password}}
 	}
 
-	// bar := progressbar.Default(int64(len(result)), "scan servers")
-
 	progressChan := make(chan struct{})
 
 	go func() {
+		defer close(progressChan)
 		bar := progressbar.Default(int64(len(result)), "scan servers")
 		count := 0
 		for {
@@ -67,6 +67,9 @@ func main() {
 		logger.Error("scan failed", "err", err)
 		os.Exit(1)
 	}
+
+	<-progressChan
+	time.Sleep(1 * time.Second)
 
 	printer := NewPrinter()
 	printer.Render(result)

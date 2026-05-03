@@ -62,9 +62,9 @@ func (p *Printer) Render(servers []*Server) error {
 		"",
 		fmt.Sprintf("%d (%d)", icmpOks, len(servers)),
 		fmt.Sprintf("%d (%d)", ipmiOks, len(servers)),
+		"",
 		vendorsGroup,
 		modelsGroup,
-		"",
 		"",
 	})
 

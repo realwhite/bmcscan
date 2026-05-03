@@ -30,6 +30,7 @@ func (c *Checker) Check(ctx context.Context, server *Server) error {
 	if err != nil {
 		return fmt.Errorf("server identify failed: %w", err)
 	}
+
 	return nil
 }
 
